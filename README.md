@@ -1,6 +1,6 @@
 # Booktimbre Legal & Support Pages
 
-Static bilingual (English default, Korean toggle) legal and support site for **Booktimbre** (`com.lunellestudio.booktimbre`) by **Lunelle Studio**.
+Static English-only HTML/CSS legal and support site (zero JavaScript) for **Booktimbre** (`com.lunellestudio.booktimbre`) by **Lunelle Studio**.
 
 ## Files
 
@@ -9,10 +9,9 @@ Static bilingual (English default, Korean toggle) legal and support site for **B
 - `terms.html` — Terms of Service (auto-renewing subscriptions, 7-day trial, AI disclaimer, EULA)
 - `support.html` — Support, `#account-deletion` guide, and FAQ
 - `styles.css` — Dual light/dark theme (`prefers-color-scheme`) and mobile-safe responsive styles
-- `lang.js` — Client-side EN/KO switcher (`?lang=` -> `localStorage` -> `en`)
 - `README.md` — Deployment and app environment configuration
 
-All links use relative `./` paths with zero external CDNs, fonts, cookies, or trackers.
+All links use relative `./` paths with zero JavaScript, external CDNs, fonts, cookies, or trackers.
 
 ## Publishing to GitHub Pages
 
