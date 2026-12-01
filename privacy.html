@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-title-en="Privacy Policy — Booktimbre" data-title-ko="개인정보처리방침 — Booktimbre">Privacy Policy — Booktimbre</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./lang.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">Booktimbre</a>
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="./privacy.html" aria-current="page"><span data-lang="en">Privacy</span><span data-lang="ko" hidden>개인정보처리방침</span></a>
+          <a href="./terms.html"><span data-lang="en">Terms</span><span data-lang="ko" hidden>이용약관</span></a>
+          <a href="./support.html"><span data-lang="en">Support</span><span data-lang="ko" hidden>고객지원</span></a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div data-lang="en">
+      <div class="page-header">
+        <h1>Privacy Policy</h1>
+        <p class="meta-line">App: Booktimbre (<code>com.lunellestudio.booktimbre</code>) · Developer: Lunelle Studio · Effective Date: December 1, 2026</p>
+      </div>
+
+      <p>Lunelle Studio ("we", "us", or "our") operates <strong>Booktimbre</strong>. This Privacy Policy explains how we collect, process, store, and protect your information when you use the Booktimbre mobile application and related backend services.</p>
+
+      <div class="callout">
+        <p class="callout-title">Zero-Audio Retention Policy</p>
+        <p>Voice recordings (<code>.m4a</code>, single-channel 64 kbps, maximum 120 seconds) are temporarily buffered on your device only while offline (in local app document storage and a local SQLite offline queue) and are deleted from your device immediately after successful upload or user deletion.</p>
+        <p>When uploaded over TLS/HTTPS via a Supabase Edge Function to the Google Gemini API for structured text parsing, the original audio is <strong>discarded from server memory immediately after processing and is NEVER permanently stored on Booktimbre servers (Supabase Storage or database)</strong>.</p>
+      </div>
+
+      <h2>1. Information We Collect</h2>
+      <ul>
+        <li><strong>Account &amp; Identity:</strong> Your email address and display name (if shared by Sign in with Apple or Google Sign-In), along with your Supabase Auth user ID.</li>
+        <li><strong>Reading Library, Book Covers &amp; Notes:</strong> Book metadata (<code>title</code>, <code>author</code>, <code>isbn</code>, <code>status</code>), AI-generated book review drafts (<code>review_draft</code>), optional user-uploaded book cover images (stored in private Supabase Storage bucket <code>book-covers</code> and accessed via 1-hour signed URLs), structured reading notes (<code>page_number</code>, <code>book_quote</code>, <code>user_thought</code>, <code>corrected_transcript</code>, <code>tags</code>), and 768-dimensional semantic vector embeddings (<code>embedding</code>) generated for in-app search indexing.</li>
+        <li><strong>Subscription &amp; Fair-Use State:</strong> Your subscription tier (<code>none</code>, <code>trial</code>, or <code>pro</code>), subscription expiration timestamp, daily fair-use AI request counter (reset daily at UTC midnight), and server-side subscription event audit logs.</li>
+      </ul>
+
+      <h2>2. Third-Party Service Providers (Subprocessors)</h2>
+      <p>We rely on the following trusted infrastructure and service providers strictly to operate Booktimbre:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Purpose &amp; Data Handled</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Provider"><strong>Supabase</strong></td>
+              <td data-label="Purpose &amp; Data Handled">Authentication, PostgreSQL + <code>pgvector</code> database (<code>ca-central-1</code> region) protected by Row Level Security (RLS), private <code>book-covers</code> Storage, and serverless Edge Functions.</td>
+            </tr>
+            <tr>
+              <td data-label="Provider"><strong>Google Gemini API</strong></td>
+              <td data-label="Purpose &amp; Data Handled">Multimodal audio-to-structured-note parsing (<code>gemini-3.5-flash-lite</code>), AI book review drafting (<code>gemini-4-hydrogen</code>), and 768-dimensional text embeddings (<code>gemini-embedding-001</code>). Audio is processed transiently and not stored by Booktimbre.</td>
+            </tr>
+            <tr>
+              <td data-label="Provider"><strong>Apple &amp; Google</strong></td>
+              <td data-label="Purpose &amp; Data Handled">Apple (App Store / Sign in with Apple) and Google (Google Play / Google Sign-In) handle authentication and in-app subscription billing. Lunelle Studio never receives or stores credit card or payment method numbers.</td>
+            </tr>
+            <tr>
+              <td data-label="Provider"><strong>RevenueCat</strong></td>
+              <td data-label="Purpose &amp; Data Handled">Subscription entitlement management and store receipt validation synced via an opaque Supabase user ID.</td>
+            </tr>
+            <tr>
+              <td data-label="Provider"><strong>Sentry</strong></td>
+              <td data-label="Purpose &amp; Data Handled">Crash reporting and server-side 5xx error diagnostics. Retains error logs for approximately 30 days on a rolling window; audio binaries and authentication tokens are excluded.</td>
+            </tr>
+            <tr>
+              <td data-label="Provider"><strong>PostHog (<code>us.i.posthog.com</code>)</strong></td>
+              <td data-label="Purpose &amp; Data Handled">Core product funnel analytics (e.g., onboarding, book added, voice note recorded, subscription purchased, review generated) and <strong>input-masked mobile Session Replay</strong> (text input fields are masked; active in production mobile builds only).</td>
+            </tr>
+            <tr>
+              <td data-label="Provider"><strong>Expo / EAS Observe</strong></td>
+              <td data-label="Purpose &amp; Data Handled">App startup, screen rendering/TTI performance metrics, and over-the-air (OTA) update diagnostics (production mobile builds only).</td>
+            </tr>
+            <tr>
+              <td data-label="Provider"><strong>Google Books API &amp; Data4Library (도서관 정보나루)</strong></td>
+              <td data-label="Purpose &amp; Data Handled">Book search metadata lookup only. Receives ONLY ISBN or book title/author search queries; NO personal user data is transmitted.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Device Permissions</h2>
+      <ul>
+        <li><strong>Microphone:</strong> Used solely to record voice reading notes when you initiate a recording.</li>
+        <li><strong>Camera &amp; Photo Library:</strong> Used solely for scanning ISBN barcodes and optionally attaching a manual book cover photo.</li>
+        <li><strong>Optional Local Notifications:</strong> Used solely to schedule a one-time on-device reminder 48 hours before your 7-day free trial ends. Booktimbre uses no remote push notification servers and collects no push tokens.</li>
+      </ul>
+
+      <h2>4. Zero Ads, No Sale of Data, No Cross-App Tracking</h2>
+      <p>Booktimbre displays no third-party advertisements, never sells or rents your personal information to any third party, and performs no cross-app ad tracking (no IDFA or App Tracking Transparency tracking).</p>
+
+      <h2>5. Data Retention, Read-Only Access &amp; Account Deletion</h2>
+      <p>We retain your library, notes, cover photos, and account records while your account remains active. If you cancel your subscription or let your trial expire, your existing books, reading notes, and generated reviews remain accessible in permanent <strong>Read-Only mode</strong> (you can still view, edit, copy, and delete your content).</p>
+      <p>You can permanently delete your account and all associated data at any time in the app via <code>Settings → Delete Account</code>, or follow the instructions on our <a href="./support.html#account-deletion">Account Deletion page</a>.</p>
+
+      <h2>6. Children's Privacy</h2>
+      <p>Booktimbre is not directed to children under 13 (or the applicable minimum age in your jurisdiction, such as 14 in South Korea or 16 in the EEA where required). We do not knowingly collect personal data from children below those thresholds.</p>
+
+      <h2>7. International Data Transfers &amp; Your Rights</h2>
+      <p>Your information may be processed and stored in Canada (Supabase <code>ca-central-1</code>), the United States, or other jurisdictions where our subprocessors operate, with appropriate technical and contractual safeguards such as TLS/HTTPS encryption and Row Level Security.</p>
+      <p>Depending on your location, you may have rights under GDPR, CCPA/CPRA, PIPEDA, and South Korea's Personal Information Protection Act (PIPA) to access, correct, export, or delete your personal data. You can exercise these rights through in-app controls or by emailing <a class="email-link" href="mailto:lunelle.studio.labs@gmail.com">lunelle.studio.labs@gmail.com</a>.</p>
+
+      <h2>8. Changes &amp; Contact</h2>
+      <p>We may update this Privacy Policy to reflect operational or legal changes. Material updates will be reflected by updating the Effective Date above. For privacy questions or requests, contact Lunelle Studio at <a class="email-link" href="mailto:lunelle.studio.labs@gmail.com">lunelle.studio.labs@gmail.com</a>.</p>
+    </div>
+
+    <div data-lang="ko" hidden>
+      <div class="page-header">
+        <h1>개인정보처리방침</h1>
+        <p class="meta-line">앱: Booktimbre (<code>com.lunellestudio.booktimbre</code>) · 운영사: Lunelle Studio · 시행일: 2026년 12월 1일</p>
+      </div>
+
+      <p>Lunelle Studio(이하 "회사")는 <strong>Booktimbre</strong> 모바일 애플리케이션 및 관련 백엔드 서비스를 제공함에 있어 이용자의 개인정보를 안전하게 보호합니다. 본 개인정보처리방침은 서비스 이용 과정에서 수집·처리·보관되는 정보와 이용자의 권리를 안내합니다.</p>
+
+      <div class="callout">
+        <p class="callout-title">음성 녹음 즉시 파기 원칙 (Zero-Audio Retention)</p>
+        <p>음성 녹음 파일(<code>.m4a</code>, 모노 채널 64kbps, 최대 120초)은 오프라인 상태일 때만 기기 내 앱 문서 저장소 및 SQLite 오프라인 대기열에 임시 보관되며, 서버 업로드가 성공하거나 이용자가 삭제하는 즉시 기기에서 삭제됩니다.</p>
+        <p>TLS/HTTPS 암호화 통신을 통해 Supabase Edge Function으로 전송되어 Google Gemini API에서 구조화된 텍스트 노트로 변환된 뒤, 원본 음성 파일은 <strong>처리 직후 서버 메모리에서 즉시 파기되며 Booktimbre 서버(Supabase Storage 또는 데이터베이스)에 절대 영구 저장되지 않습니다.</strong></p>
+      </div>
+
+      <h2>1. 수집하는 정보 항목</h2>
+      <ul>
+        <li><strong>계정 및 식별 정보:</strong> Apple로 로그인 또는 Google 로그인 시 제공되는 이메일 주소 및 표시 이름(공유를 허용한 경우), Supabase Auth 사용자 ID.</li>
+        <li><strong>서재, 책 표지 및 독서 노트:</strong> 도서 메타데이터(<code>title</code>, <code>author</code>, <code>isbn</code>, <code>status</code>), AI 생성 서평 초안(<code>review_draft</code>), 사용자가 선택적으로 업로드한 책 표지 이미지(비공개 Supabase Storage <code>book-covers</code> 버킷에 저장되며 1시간 만료 서명 URL로만 접근), 구조화된 독서 노트(<code>page_number</code>, <code>book_quote</code>, <code>user_thought</code>, <code>corrected_transcript</code>, <code>tags</code>), 앱 내 의미 기반 검색을 위한 768차원 벡터 임베딩(<code>embedding</code>).</li>
+        <li><strong>구독 및 공정 사용 상태:</strong> 구독 등급(<code>none</code>, <code>trial</code>, <code>pro</code>), 만료 일시, 일일 AI 공정 사용 요청 횟수(UTC 자정 초기화), 서버 측 구독 이벤트 감사 로그.</li>
+      </ul>
+
+      <h2>2. 제3자 서비스 제공자 (수탁자)</h2>
+      <p>회사는 Booktimbre 서비스 운영을 위해 아래의 신뢰할 수 있는 인프라 및 기술 제공업체를 이용합니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>제공업체</th>
+              <th>이용 목적 및 처리 정보</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="제공업체"><strong>Supabase</strong></td>
+              <td data-label="이용 목적 및 처리 정보">사용자 인증, 행 수준 보안(RLS)이 적용된 PostgreSQL + <code>pgvector</code> 데이터베이스(<code>ca-central-1</code> 리전), 비공개 <code>book-covers</code> 스토리지 및 서버리스 Edge Function 운영.</td>
+            </tr>
+            <tr>
+              <td data-label="제공업체"><strong>Google Gemini API</strong></td>
+              <td data-label="이용 목적 및 처리 정보">음성-구조화 노트 변환(<code>gemini-3.5-flash-lite</code>), AI 서평 초안 작성(<code>gemini-4-hydrogen</code>), 768차원 텍스트 임베딩 생성(<code>gemini-embedding-001</code>). 음성은 일시적으로만 처리되며 Booktimbre에 저장되지 않습니다.</td>
+            </tr>
+            <tr>
+              <td data-label="제공업체"><strong>Apple 및 Google</strong></td>
+              <td data-label="이용 목적 및 처리 정보">Apple(App Store / Apple로 로그인) 및 Google(Google Play / Google 로그인)이 로그인 인증과 인앱 구독 결제를 처리합니다. 회사는 신용카드 번호나 결제 수단 정보를 수집하거나 보관하지 않습니다.</td>
+            </tr>
+            <tr>
+              <td data-label="제공업체"><strong>RevenueCat</strong></td>
+              <td data-label="이용 목적 및 처리 정보">비식별 Supabase 사용자 ID를 통한 구독 권한 동기화 및 앱 스토어 영수증 검증.</td>
+            </tr>
+            <tr>
+              <td data-label="제공업체"><strong>Sentry</strong></td>
+              <td data-label="이용 목적 및 처리 정보">앱 충돌 보고 및 서버 측 5xx 오류 진단(약 30일 순환 보관 후 자동 삭제, 음성 바이너리 및 인증 토큰 제외).</td>
+            </tr>
+            <tr>
+              <td data-label="제공업체"><strong>PostHog (<code>us.i.posthog.com</code>)</strong></td>
+              <td data-label="이용 목적 및 처리 정보">핵심 제품 퍼널 분석(온보딩, 도서 추가, 음성 노트 기록, 구독 구매, 서평 생성 등) 및 <strong>입력 필드가 마스킹된 모바일 세션 리플레이</strong>(텍스트 입력란 마스킹 적용, 프로덕션 모바일 빌드에서만 동작).</td>
+            </tr>
+            <tr>
+              <td data-label="제공업체"><strong>Expo / EAS Observe</strong></td>
+              <td data-label="이용 목적 및 처리 정보">앱 실행 시간, 화면 렌더링(TTI) 성능 지표 및 OTA 업데이트 진단(프로덕션 모바일 빌드에서만 동작).</td>
+            </tr>
+            <tr>
+              <td data-label="제공업체"><strong>Google Books API 및 도서관 정보나루 (Data4Library)</strong></td>
+              <td data-label="이용 목적 및 처리 정보">도서 검색 메타데이터 조회 전용. ISBN 또는 도서 제목/저자 검색어만 전송되며 어떠한 개인정보도 전송되지 않습니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. 기기 접근 권한</h2>
+      <ul>
+        <li><strong>마이크:</strong> 이용자가 음성 독서 노트를 녹음할 때만 사용됩니다.</li>
+        <li><strong>카메라 및 사진 보관함:</strong> ISBN 바코드 스캔 및 사용자가 직접 책 표지 사진을 선택·촬영할 때만 사용됩니다.</li>
+        <li><strong>선택적 로컬 알림:</strong> 7일 무료 체험 종료 48시간 전 기기 내 1회 리마인더 예약 용도로만 사용됩니다. 원격 푸시 서버나 푸시 토큰은 사용하지 않습니다.</li>
+      </ul>
+
+      <h2>4. 광고 없음 · 개인정보 판매 금지 · 앱 간 추적 없음</h2>
+      <p>Booktimbre는 제3자 광고를 표시하지 않으며, 이용자의 개인정보를 제3자에게 판매하거나 대여하지 않습니다. 또한 IDFA/ATT 등 앱 간 맞춤형 광고 추적을 일절 수행하지 않습니다.</p>
+
+      <h2>5. 보관 기간, 읽기 전용 접근 및 계정 삭제</h2>
+      <p>계정이 유지되는 동안 서재, 독서 노트, 책 표지 및 계정 정보가 보관됩니다. 구독을 해지하거나 체험 기간이 종료되더라도 기존에 저장한 도서, 독서 노트 및 생성된 서평은 영구적인 <strong>읽기 전용 모드(Read-Only)</strong>로 계속 열람·수정·복사·삭제할 수 있습니다.</p>
+      <p>앱 내 <code>Settings → Delete Account</code>를 통해 언제든지 계정과 모든 연관 데이터를 영구 삭제할 수 있으며, 자세한 절차는 <a href="./support.html#account-deletion">계정 삭제 안내 페이지</a>를 참고해 주세요.</p>
+
+      <h2>6. 아동의 개인정보 보호</h2>
+      <p>Booktimbre는 만 13세 미만 아동(대한민국 만 14세 미만, EEA 등 현지 법률상 최소 연령 기준 적용)을 대상으로 하지 않으며, 해당 연령 미만 아동의 개인정보를 고의로 수집하지 않습니다.</p>
+
+      <h2>7. 국외 이전 및 이용자의 권리</h2>
+      <p>서비스 제공을 위해 이용자의 정보는 TLS/HTTPS 암호화 및 행 수준 보안(RLS) 등의 보호 조치가 적용된 환경에서 캐나다(Supabase <code>ca-central-1</code>), 미국 등 수탁자가 운영하는 지역에서 처리·보관될 수 있습니다.</p>
+      <p>이용자는 대한민국 개인정보 보호법(PIPA), GDPR, CCPA/CPRA, PIPEDA 등 관련 법령에 따라 본인의 개인정보 열람, 정정, 이동(내보내기) 및 삭제를 요청할 수 있습니다. 앱 내 기능 또는 <a class="email-link" href="mailto:lunelle.studio.labs@gmail.com">lunelle.studio.labs@gmail.com</a>으로 문의해 주세요.</p>
+
+      <h2>8. 방침 변경 및 문의처</h2>
+      <p>법령이나 서비스 변경 사항을 반영하기 위해 본 방침을 개정할 수 있으며, 변경 시 상단 시행일을 갱신합니다. 개인정보 관련 문의는 Lunelle Studio(<a class="email-link" href="mailto:lunelle.studio.labs@gmail.com">lunelle.studio.labs@gmail.com</a>)로 연락해 주시기 바랍니다.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 Lunelle Studio. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="./privacy.html"><span data-lang="en">Privacy</span><span data-lang="ko" hidden>개인정보처리방침</span></a>
+        <a href="./terms.html"><span data-lang="en">Terms</span><span data-lang="ko" hidden>이용약관</span></a>
+        <a href="./support.html"><span data-lang="en">Support</span><span data-lang="ko" hidden>고객지원</span></a>
+        <a class="email-link" href="mailto:lunelle.studio.labs@gmail.com">lunelle.studio.labs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
