@@ -6,7 +6,7 @@ Static English-only HTML/CSS legal and support site (zero JavaScript) for **Book
 
 - `index.html` — Legal & support hub
 - `privacy.html` — Privacy Policy (Zero-Audio Retention, subprocessors, permissions, rights)
-- `terms.html` — Terms of Service (auto-renewing subscriptions, 7-day trial, AI disclaimer, EULA)
+- `terms.html` — Terms of Service (auto-renewing subscriptions, free trial, AI disclaimer, EULA)
 - `support.html` — Support, `#account-deletion` guide, and FAQ
 - `styles.css` — Dual light/dark theme (`prefers-color-scheme`) and mobile-safe responsive styles
 - `README.md` — Deployment and app environment configuration

@@ -53,15 +53,15 @@
           <tbody>
             <tr>
               <td data-label="Category"><strong>Permanently Deleted Immediately</strong></td>
-              <td data-label="What Happens on Account Deletion">Account profile (<code>profiles</code>), all books and AI review drafts (<code>books</code>), all reading notes and semantic vector embeddings (<code>reading_notes</code>), subscription event logs (<code>subscription_events</code>), all user-uploaded book cover images (Supabase Storage <code>book-covers</code>), your authentication account (<code>auth.users</code>), and local on-device session and offline queue data.</td>
+              <td data-label="What Happens on Account Deletion">Your account profile and authentication record, all saved books and AI review drafts, all reading notes and semantic search embeddings, all user-uploaded book cover images, server-side subscription verification logs, and local on-device session and offline queue data.</td>
             </tr>
             <tr>
               <td data-label="Category"><strong>Not Stored on Servers (Zero-Audio Retention)</strong></td>
-              <td data-label="What Happens on Account Deletion">Original voice recordings (<code>.m4a</code>) are discarded immediately after AI parsing and are never permanently stored on Booktimbre servers. Any unsynced local recordings are removed upon deletion.</td>
+              <td data-label="What Happens on Account Deletion">Original voice recordings are discarded immediately after AI parsing and are never permanently stored on Booktimbre servers. Any unsynced local recordings are removed upon deletion.</td>
             </tr>
             <tr>
               <td data-label="Category"><strong>Retained Outside Booktimbre / Operational Logs</strong></td>
-              <td data-label="What Happens on Account Deletion">Purchase and billing history maintained by the Apple App Store or Google Play (managed under Apple/Google policies), and anonymized or rolling crash diagnostics in Sentry (automatically purged after approximately 30 days).</td>
+              <td data-label="What Happens on Account Deletion">Purchase and billing history maintained by the Apple App Store or Google Play (under Apple/Google policies); limited rolling crash/error diagnostics in Sentry; and product analytics or subscription entitlement records in PostHog and RevenueCat linked only to an opaque internal account ID. You may email us to request deletion of any remaining third-party analytics or subscription identifiers.</td>
             </tr>
           </tbody>
         </table>
@@ -83,13 +83,13 @@
     <h2>Frequently Asked Questions</h2>
 
     <div class="faq-item">
-      <h3>1. How do I cancel my 7-day free trial or subscription?</h3>
+      <h3>1. How do I cancel my free trial or subscription?</h3>
       <p>Subscriptions and free trials are managed by your app store. On iOS, open <code>Settings → [Your Name] → Subscriptions → Booktimbre</code>. On Android, open <code>Google Play Store → Profile → Payments &amp; subscriptions → Subscriptions → Booktimbre</code>. Turn off auto-renew at least 24 hours before the current period ends.</p>
     </div>
 
     <div class="faq-item">
       <h3>2. How do I restore an existing subscription on a new device?</h3>
-      <p>Sign in with the same Apple or Google account you used to create your Booktimbre account and the same store account that holds the subscription, then open <code>Settings → Restore Purchases</code> inside the app.</p>
+      <p>Sign in with the same Apple or Google account you used to create your Booktimbre account and the same store account that holds the subscription, then open <code>Settings → Subscription → Restore</code> (or tap <strong>Restore Purchases</strong> on the subscription screen) inside the app.</p>
     </div>
 
     <div class="faq-item">
@@ -99,17 +99,17 @@
 
     <div class="faq-item">
       <h3>4. Are my voice recordings saved on your servers?</h3>
-      <p>No. Under our Zero-Audio Retention policy, voice recordings (<code>.m4a</code>) are sent securely to generate your structured reading note and discarded immediately from server memory once processing finishes. They are never permanently stored in Supabase Storage or our database.</p>
+      <p>No. Under our Zero-Audio Retention policy, voice recordings are sent securely to generate your structured reading note and discarded immediately from server memory once processing finishes. They are never permanently stored on Booktimbre servers.</p>
     </div>
 
     <div class="faq-item">
-      <h3>5. Can I record offline or beyond 2 minutes?</h3>
-      <p>Each voice note supports up to <strong>120 seconds</strong> (2 minutes). If you record while offline, the audio is buffered locally in an offline queue on your device, automatically uploads and parses once your connection returns, and is deleted from your device immediately afterward.</p>
+      <h3>5. How long can a voice note be, and can I record offline?</h3>
+      <p>Each voice note supports recordings up to the in-app limit (currently 2 minutes). If you record while offline, the audio is buffered locally on your device, automatically uploads and parses once your connection returns, and is removed from your device immediately afterward.</p>
     </div>
 
     <div class="faq-item">
-      <h3>6. How does the 48-hour trial reminder work?</h3>
-      <p>If you allow optional local notifications, Booktimbre schedules a single on-device reminder 48 hours before your 7-day free trial ends. No remote push server or push notification token is used.</p>
+      <h3>6. How does the trial reminder work?</h3>
+      <p>If you allow optional local notifications, Booktimbre schedules an on-device reminder 2 days before your free trial ends. No remote push server or push notification token is used.</p>
     </div>
   </main>
 

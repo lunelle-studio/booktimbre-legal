@@ -28,15 +28,16 @@
 
     <div class="callout">
       <p class="callout-title">Zero-Audio Retention Policy</p>
-      <p>Voice recordings (<code>.m4a</code>, single-channel 64 kbps, maximum 120 seconds) are temporarily buffered on your device only while offline (in local app document storage and a local SQLite offline queue) and are deleted from your device immediately after successful upload or user deletion.</p>
-      <p>When uploaded over TLS/HTTPS via a Supabase Edge Function to the Google Gemini API for structured text parsing, the original audio is <strong>discarded from server memory immediately after processing and is NEVER permanently stored on Booktimbre servers (Supabase Storage or database)</strong>.</p>
+      <p>Voice recordings are temporarily buffered on your device only as needed for upload (including while offline) and are removed from your device immediately after successful processing or deletion.</p>
+      <p>When transmitted over TLS/HTTPS to our backend and the Google Gemini API for structured text parsing, the original audio is <strong>discarded from server memory immediately after processing and is never permanently stored on Booktimbre servers</strong>.</p>
     </div>
 
     <h2>1. Information We Collect</h2>
     <ul>
-      <li><strong>Account &amp; Identity:</strong> Your email address and display name (if shared by Sign in with Apple or Google Sign-In), along with your Supabase Auth user ID.</li>
-      <li><strong>Reading Library, Book Covers &amp; Notes:</strong> Book metadata (<code>title</code>, <code>author</code>, <code>isbn</code>, <code>status</code>), AI-generated book review drafts (<code>review_draft</code>), optional user-uploaded book cover images (stored in private Supabase Storage bucket <code>book-covers</code> and accessed via 1-hour signed URLs), structured reading notes (<code>page_number</code>, <code>book_quote</code>, <code>user_thought</code>, <code>corrected_transcript</code>, <code>tags</code>), and 768-dimensional semantic vector embeddings (<code>embedding</code>) generated for in-app search indexing.</li>
-      <li><strong>Subscription &amp; Fair-Use State:</strong> Your subscription tier (<code>none</code>, <code>trial</code>, or <code>pro</code>), subscription expiration timestamp, daily fair-use AI request counter (reset daily at UTC midnight), and server-side subscription event audit logs.</li>
+      <li><strong>Account &amp; Identity:</strong> Email address, display name (if shared by Sign in with Apple or Google Sign-In), and an internal account identifier.</li>
+      <li><strong>Reading Library, Covers &amp; Notes:</strong> Book metadata (such as title, author, ISBN, and reading status), optional user-uploaded book cover images (stored privately and accessed via temporary signed URLs), structured reading notes (such as page references, book quotes, personal thoughts, transcripts, and tags), AI-generated book review drafts, and semantic text embeddings used for in-app indexing and search.</li>
+      <li><strong>Subscription &amp; Usage State:</strong> Subscription status, expiration timing, daily fair-use AI request counters, and server-side subscription verification logs.</li>
+      <li><strong>Local Device Storage:</strong> Authentication session state, appearance preferences, and temporary offline sync data stored locally on your device.</li>
     </ul>
 
     <h2>2. Third-Party Service Providers (Subprocessors)</h2>
@@ -53,11 +54,11 @@
         <tbody>
           <tr>
             <td data-label="Provider"><strong>Supabase</strong></td>
-            <td data-label="Purpose &amp; Data Handled">Authentication, PostgreSQL + <code>pgvector</code> database (<code>ca-central-1</code> region) protected by Row Level Security (RLS), private <code>book-covers</code> Storage, and serverless Edge Functions.</td>
+            <td data-label="Purpose &amp; Data Handled">Authentication, database with Row Level Security (RLS), private cover image storage, and serverless backend functions hosted in Canada.</td>
           </tr>
           <tr>
             <td data-label="Provider"><strong>Google Gemini API</strong></td>
-            <td data-label="Purpose &amp; Data Handled">Multimodal audio-to-structured-note parsing (<code>gemini-3.5-flash-lite</code>), AI book review drafting (<code>gemini-4-hydrogen</code>), and 768-dimensional text embeddings (<code>gemini-embedding-001</code>). Audio is processed transiently and not stored by Booktimbre.</td>
+            <td data-label="Purpose &amp; Data Handled">Receives voice audio recordings, book title/author context, and reading note text strictly for multimodal voice-to-note parsing, book review drafting, and semantic text embeddings. Booktimbre uses the paid Google Gemini API tier; under Google's commercial API terms, user audio and text sent through the API are processed solely to provide these features and are not used by Google to train its foundation models. Audio is processed transiently and is not stored by Booktimbre.</td>
           </tr>
           <tr>
             <td data-label="Provider"><strong>Apple &amp; Google</strong></td>
@@ -65,23 +66,23 @@
           </tr>
           <tr>
             <td data-label="Provider"><strong>RevenueCat</strong></td>
-            <td data-label="Purpose &amp; Data Handled">Subscription entitlement management and store receipt validation synced via an opaque Supabase user ID.</td>
+            <td data-label="Purpose &amp; Data Handled">Subscription entitlement management and store receipt validation synced via an opaque internal user ID.</td>
           </tr>
           <tr>
             <td data-label="Provider"><strong>Sentry</strong></td>
-            <td data-label="Purpose &amp; Data Handled">Crash reporting and server-side 5xx error diagnostics. Retains error logs for approximately 30 days on a rolling window; audio binaries and authentication tokens are excluded.</td>
+            <td data-label="Purpose &amp; Data Handled">Crash reporting and backend error diagnostics retained on a limited rolling window; voice audio binaries and authentication tokens are excluded.</td>
           </tr>
           <tr>
-            <td data-label="Provider"><strong>PostHog (<code>us.i.posthog.com</code>)</strong></td>
-            <td data-label="Purpose &amp; Data Handled">Core product funnel analytics (e.g., onboarding, book added, voice note recorded, subscription purchased, review generated) and <strong>input-masked mobile Session Replay</strong> (text input fields are masked; active in production mobile builds only).</td>
+            <td data-label="Provider"><strong>PostHog (US cloud)</strong></td>
+            <td data-label="Purpose &amp; Data Handled">Core product funnel analytics (tied to an opaque internal user ID, not your email or name) and <strong>input-masked mobile Session Replay</strong> (text input fields are masked; active in production mobile builds only).</td>
           </tr>
           <tr>
             <td data-label="Provider"><strong>Expo / EAS Observe</strong></td>
-            <td data-label="Purpose &amp; Data Handled">App startup, screen rendering/TTI performance metrics, and over-the-air (OTA) update diagnostics (production mobile builds only).</td>
+            <td data-label="Purpose &amp; Data Handled">App startup, screen performance, and update diagnostics in production mobile builds only.</td>
           </tr>
           <tr>
             <td data-label="Provider"><strong>Google Books API &amp; Data4Library (Korean National Library API)</strong></td>
-            <td data-label="Purpose &amp; Data Handled">Book search metadata lookup only. Receives ONLY ISBN or book title/author search queries; NO personal user data is transmitted.</td>
+            <td data-label="Purpose &amp; Data Handled">Book catalog metadata lookup only. Receives ONLY ISBN or book title/author search queries; NO personal user data is transmitted.</td>
           </tr>
         </tbody>
       </table>
@@ -91,7 +92,7 @@
     <ul>
       <li><strong>Microphone:</strong> Used solely to record voice reading notes when you initiate a recording.</li>
       <li><strong>Camera &amp; Photo Library:</strong> Used solely for scanning ISBN barcodes and optionally attaching a manual book cover photo.</li>
-      <li><strong>Optional Local Notifications:</strong> Used solely to schedule a one-time on-device reminder 48 hours before your 7-day free trial ends. Booktimbre uses no remote push notification servers and collects no push tokens.</li>
+      <li><strong>Optional Local Notifications:</strong> Used solely to schedule optional on-device reminders (such as a reminder before a free trial ends). Booktimbre uses no remote push notification servers and collects no push tokens.</li>
     </ul>
 
     <h2>4. Zero Ads, No Sale of Data, No Cross-App Tracking</h2>
@@ -105,7 +106,7 @@
     <p>Booktimbre is not directed to children under 13 (or the applicable minimum age in your jurisdiction, such as 14 in South Korea or 16 in the EEA where required). We do not knowingly collect personal data from children below those thresholds.</p>
 
     <h2>7. International Data Transfers &amp; Your Rights</h2>
-    <p>Your information may be processed and stored in Canada (Supabase <code>ca-central-1</code>), the United States, or other jurisdictions where our subprocessors operate, with appropriate technical and contractual safeguards such as TLS/HTTPS encryption and Row Level Security.</p>
+    <p>Your information may be processed and stored in Canada, the United States, or other jurisdictions where our subprocessors operate, with appropriate technical and contractual safeguards such as TLS/HTTPS encryption and Row Level Security.</p>
     <p>Depending on your location, you may have rights under GDPR, CCPA/CPRA, PIPEDA, and South Korea's Personal Information Protection Act (PIPA) to access, correct, export, or delete your personal data. You can exercise these rights through in-app controls or by emailing <a class="email-link" href="mailto:lunelle.studio.labs@gmail.com">lunelle.studio.labs@gmail.com</a>.</p>
 
     <h2>8. Changes &amp; Contact</h2>
