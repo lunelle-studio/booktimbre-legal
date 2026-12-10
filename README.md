@@ -5,7 +5,7 @@ Static English-only HTML/CSS legal and support site (zero JavaScript) for **Book
 ## Files
 
 - `index.html` — Legal & support hub
-- `privacy.html` — Privacy Policy (Zero-Audio Retention, subprocessors, permissions, rights)
+- `privacy.html` — Privacy Policy (operator identity, legal bases, providers & locations, retention, rights for US/CA/UK/AU/NZ/SG)
 - `terms.html` — Terms of Service (auto-renewing subscriptions, free trial, AI disclaimer, EULA)
 - `support.html` — Support, `#account-deletion` guide, and FAQ
 - `styles.css` — Dual light/dark theme (`prefers-color-scheme`) and mobile-safe responsive styles
