@@ -24,7 +24,13 @@
       <p class="meta-line">App: Booktimbre (<code>com.lunellestudio.booktimbre</code>) · Developer: Lunelle Studio · Effective Date: December 9, 2026</p>
     </div>
 
-    <p>Lunelle Studio ("we", "us", or "our") operates <strong>Booktimbre</strong>. This Privacy Policy explains how we collect, process, store, and protect your information when you use the Booktimbre mobile application and related backend services.</p>
+    <p>This Privacy Policy explains what information <strong>Booktimbre</strong> collects, why we collect it, who helps us process it, how long we keep it, and the choices you have. We've tried to keep it plain and honest. If anything is unclear, just email us.</p>
+
+    <div class="callout">
+      <p class="callout-title">Who We Are</p>
+      <p>Booktimbre is made by <strong>Lunelle Studio</strong>, the trading name of Hyung Sub Kim, an independent developer based in British Columbia, Canada ("we", "us", or "our"). We are the organization responsible for your personal information (the "data controller" under UK data protection law).</p>
+      <p>Our <strong>Privacy Officer</strong> handles all privacy questions and requests: <a class="email-link" href="mailto:lunelle.studio.labs@gmail.com">lunelle.studio.labs@gmail.com</a>. A postal address is available on request.</p>
+    </div>
 
     <div class="callout">
       <p class="callout-title">Zero-Audio Retention Policy</p>
@@ -38,11 +44,43 @@
       <li><strong>Reading Library, Covers &amp; Notes:</strong> Book metadata (such as title, author, ISBN, and reading status), optional user-uploaded book cover images (stored privately and accessed via temporary signed URLs), structured reading notes (such as page references, book quotes, personal thoughts, transcripts, and tags), AI-generated book review drafts, and semantic text embeddings used for in-app indexing and search.</li>
       <li><strong>Subscription &amp; Usage State:</strong> Subscription status, expiration timing, daily fair-use AI request counters, server-side subscription verification logs, and AI usage records (the type of request, processing time, and size such as token counts or audio file size; these records never contain your audio or note text).</li>
       <li><strong>Feedback You Send:</strong> If you use <code>Settings → Send Feedback</code>, we receive the category you choose, your message, your internal account identifier, and basic app details (app version, platform, and OS version) so we can follow up on bugs and ideas. Your email address is not attached.</li>
-      <li><strong>Local Device Storage:</strong> Authentication session state, appearance preferences, and temporary offline sync data stored locally on your device.</li>
+      <li><strong>App Diagnostics &amp; Analytics:</strong> Crash reports, performance measurements, feature usage events, and Session Replay recordings, as described in Section 3.</li>
+      <li><strong>Local Device Storage:</strong> Your sign-in session, appearance and reminder preferences, temporary offline sync data, and, if you add a Booktimbre widget, the short note excerpt it displays. This data stays on your device.</li>
     </ul>
 
-    <h2>2. Third-Party Service Providers (Subprocessors)</h2>
-    <p>We rely on the following trusted infrastructure and service providers strictly to operate Booktimbre:</p>
+    <h2>2. How We Use Your Information</h2>
+    <p>We use your information only to run and improve Booktimbre. Where UK data protection law applies, each use relies on a legal basis:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>What we do</th>
+            <th>Legal basis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="What we do">Create your account, save your library and notes, turn voice notes into text, generate reviews, provide search, and manage your subscription</td>
+            <td data-label="Legal basis">Providing the service you signed up for (contract)</td>
+          </tr>
+          <tr>
+            <td data-label="What we do">Fix crashes, keep the service secure, prevent abuse with fair-use limits, understand which features are used, and respond to feedback</td>
+            <td data-label="Legal basis">Our legitimate interest in a reliable, secure, and improving app, balanced against your privacy</td>
+          </tr>
+          <tr>
+            <td data-label="What we do">Use your microphone, camera, or photos, and send optional reminders</td>
+            <td data-label="Legal basis">Your permission, which you can withdraw at any time in your device settings</td>
+          </tr>
+          <tr>
+            <td data-label="What we do">Keep records required by tax, accounting, or other laws</td>
+            <td data-label="Legal basis">Legal obligation</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Service Providers We Use</h2>
+    <p>We share information only with the following providers, only as needed to operate Booktimbre, and they may use it only to provide their service to us:</p>
 
     <div class="table-wrap">
       <table>
@@ -50,72 +88,147 @@
           <tr>
             <th>Provider</th>
             <th>Purpose &amp; Data Handled</th>
+            <th>Location</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td data-label="Provider"><strong>Supabase</strong></td>
-            <td data-label="Purpose &amp; Data Handled">Authentication, database with Row Level Security (RLS), and private cover image storage hosted in Canada, plus serverless backend functions that run on Supabase's global network to keep the app fast.</td>
+            <td data-label="Purpose &amp; Data Handled">Authentication, database with Row Level Security (RLS), and private cover image storage, plus serverless backend functions that run on Supabase's global network to keep the app fast.</td>
+            <td data-label="Location">Canada (database &amp; storage); global network (functions)</td>
           </tr>
           <tr>
             <td data-label="Provider"><strong>Google Gemini API</strong></td>
             <td data-label="Purpose &amp; Data Handled">Receives voice audio recordings, book title/author context, and reading note text strictly for multimodal voice-to-note parsing, book review drafting, and semantic text embeddings. Booktimbre uses the paid Google Gemini API tier; under Google's commercial API terms, user audio and text sent through the API are processed solely to provide these features and are not used by Google to train its foundation models. Google may keep API requests for a limited period solely to detect abuse, as described in its terms. Audio is processed transiently and is not stored by Booktimbre.</td>
+            <td data-label="Location">United States</td>
           </tr>
           <tr>
             <td data-label="Provider"><strong>Apple &amp; Google</strong></td>
-            <td data-label="Purpose &amp; Data Handled">Apple (App Store / Sign in with Apple) and Google (Google Play / Google Sign-In) handle authentication and in-app subscription billing. Lunelle Studio never receives or stores credit card or payment method numbers.</td>
+            <td data-label="Purpose &amp; Data Handled">Apple (App Store / Sign in with Apple) and Google (Google Play / Google Sign-In) handle sign-in and in-app subscription billing. We never receive or store credit card or payment method numbers.</td>
+            <td data-label="Location">United States</td>
           </tr>
           <tr>
             <td data-label="Provider"><strong>RevenueCat</strong></td>
-            <td data-label="Purpose &amp; Data Handled">Subscription entitlement management and store receipt validation synced via an opaque internal user ID.</td>
+            <td data-label="Purpose &amp; Data Handled">Subscription entitlement management and store receipt validation, linked to your internal account identifier.</td>
+            <td data-label="Location">United States</td>
           </tr>
           <tr>
             <td data-label="Provider"><strong>Sentry</strong></td>
-            <td data-label="Purpose &amp; Data Handled">Crash reporting and backend error diagnostics retained on a limited rolling window; voice audio binaries and authentication tokens are excluded.</td>
+            <td data-label="Purpose &amp; Data Handled">Crash reporting and backend error diagnostics; voice audio and authentication tokens are excluded.</td>
+            <td data-label="Location">United States</td>
           </tr>
           <tr>
-            <td data-label="Provider"><strong>PostHog (US cloud)</strong></td>
+            <td data-label="Provider"><strong>PostHog</strong></td>
             <td data-label="Purpose &amp; Data Handled">Product analytics that show which features are used (linked to an internal user ID, not your email or name), and <strong>Session Replay</strong> in production mobile builds, which shows our team how screens are used so we can find bugs and confusing layouts. Anything you type is masked. A replay can show what was on screen at the time, such as book titles or note text; replays are visible only to our team, deleted automatically after a limited period, and never used for advertising or AI training.</td>
+            <td data-label="Location">United States</td>
           </tr>
           <tr>
             <td data-label="Provider"><strong>Discord</strong></td>
             <td data-label="Purpose &amp; Data Handled">Private notification channel for our team. When you send in-app feedback, Discord receives your message, its category, app version, platform, and your internal account identifier so we can respond quickly. When a new account is created, it receives only the internal account identifier. No email addresses, notes, or audio are sent.</td>
+            <td data-label="Location">United States</td>
           </tr>
           <tr>
             <td data-label="Provider"><strong>Expo / EAS Observe</strong></td>
             <td data-label="Purpose &amp; Data Handled">App startup, screen performance, and update diagnostics in production mobile builds only.</td>
+            <td data-label="Location">United States</td>
           </tr>
           <tr>
-            <td data-label="Provider"><strong>Google Books API &amp; Data4Library (Korean National Library API)</strong></td>
-            <td data-label="Purpose &amp; Data Handled">Book catalog metadata lookup only. Receives ONLY ISBN or book title/author search queries; NO personal user data is transmitted.</td>
+            <td data-label="Provider"><strong>Google Books API &amp; Data4Library</strong></td>
+            <td data-label="Purpose &amp; Data Handled">Book catalog lookups. These services receive only the ISBN or the title/author you search for, sent from our server; no personal information is included.</td>
+            <td data-label="Location">United States; South Korea (Data4Library, Korean-language books)</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>3. Device Permissions</h2>
+    <h2>4. Device Permissions &amp; Notifications</h2>
     <ul>
-      <li><strong>Microphone:</strong> Used solely to record voice reading notes when you initiate a recording.</li>
-      <li><strong>Camera &amp; Photo Library:</strong> Used solely for scanning ISBN barcodes and optionally attaching a manual book cover photo.</li>
-      <li><strong>Optional Local Notifications:</strong> Used solely to schedule optional on-device reminders (such as a reminder before a free trial ends). Booktimbre uses no remote push notification servers and collects no push tokens.</li>
+      <li><strong>Microphone:</strong> Used only to record voice reading notes when you start a recording.</li>
+      <li><strong>Camera &amp; Photo Library:</strong> Used only to scan ISBN barcodes and, if you choose, attach a book cover photo.</li>
+      <li><strong>Optional Local Notifications:</strong> Used only for reminders you turn on, such as a reminder before your free trial ends or an optional daily look-back that shows a short excerpt from one of your notes. These are scheduled on your device; we use no remote push servers and collect no push tokens.</li>
+      <li><strong>Widgets &amp; Lock Screen:</strong> If you add a Booktimbre widget or turn on look-back reminders, short note excerpts can appear on your Home Screen or Lock Screen, where anyone holding your device may see them. You can remove widgets or turn off reminders at any time.</li>
     </ul>
 
-    <h2>4. Zero Ads, No Sale of Data, No Cross-App Tracking</h2>
-    <p>Booktimbre displays no third-party advertisements, never sells or rents your personal information to any third party, and performs no cross-app ad tracking (no IDFA or App Tracking Transparency tracking).</p>
+    <h2>5. No Ads, No Sale of Data, No Tracking</h2>
+    <p>Booktimbre shows no third-party ads. We never sell or rent your personal information, and we don't share it for cross-context behavioral advertising. We do not track you across other companies' apps or websites (no IDFA or App Tracking Transparency tracking), so we don't respond differently to "Do Not Track" signals.</p>
 
-    <h2>5. Data Retention, Read-Only Access &amp; Account Deletion</h2>
-    <p>We retain your library, notes, cover photos, and account records while your account remains active. If you cancel your subscription or let your trial expire, your existing books, reading notes, and generated reviews remain accessible in permanent <strong>Read-Only mode</strong> (you can still view, edit, copy, and delete your content).</p>
-    <p>You can permanently delete your account and all associated data at any time in the app via <code>Settings → Delete Account</code>, or follow the instructions on our <a href="./support.html#account-deletion">Account Deletion page</a>.</p>
+    <h2>6. How Long We Keep Information</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Information</th>
+            <th>How long we keep it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Information">Account, library, notes, covers, reviews, feedback, AI usage records, and subscription logs</td>
+            <td data-label="How long we keep it">Until you delete them or delete your account</td>
+          </tr>
+          <tr>
+            <td data-label="Information">Voice recordings</td>
+            <td data-label="How long we keep it">Not stored on our servers; removed from your device as soon as processing finishes</td>
+          </tr>
+          <tr>
+            <td data-label="Information">Crash reports (Sentry)</td>
+            <td data-label="How long we keep it">About 30 days</td>
+          </tr>
+          <tr>
+            <td data-label="Information">Performance diagnostics (EAS Observe)</td>
+            <td data-label="How long we keep it">About 90 days</td>
+          </tr>
+          <tr>
+            <td data-label="Information">Session Replay recordings (PostHog)</td>
+            <td data-label="How long we keep it">Up to 30 days</td>
+          </tr>
+          <tr>
+            <td data-label="Information">Product analytics events (PostHog)</td>
+            <td data-label="How long we keep it">Up to 12 months</td>
+          </tr>
+          <tr>
+            <td data-label="Information">Feedback notifications (Discord)</td>
+            <td data-label="How long we keep it">Until the related issue is resolved and no longer needed, or sooner on request</td>
+          </tr>
+          <tr>
+            <td data-label="Information">Subscription records (RevenueCat) and purchase history (Apple/Google)</td>
+            <td data-label="How long we keep it">As needed for billing, tax, and legal requirements; Apple and Google follow their own policies</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If you cancel your subscription or your trial ends, your books, notes, and reviews stay available in <strong>Read-Only mode</strong> for as long as we operate Booktimbre (you can still view, edit, copy, export, and delete them). You can delete your account and data at any time via <code>Settings → Delete Account</code> or by following our <a href="./support.html#account-deletion">Account Deletion guide</a>.</p>
 
-    <h2>6. Children's Privacy</h2>
-    <p>Booktimbre is not directed to children under 13 (or the applicable minimum age in your jurisdiction, such as 14 in South Korea or 16 in the EEA where required). We do not knowingly collect personal data from children below those thresholds.</p>
+    <h2>7. How We Protect Your Information</h2>
+    <p>Data is encrypted in transit (TLS/HTTPS), each account can access only its own data (Row Level Security), cover images are private and shared only through short-lived links, and access to our systems is limited to the people who run Booktimbre. No system is perfectly secure, but if a breach is likely to cause you harm, we will notify you and the relevant authorities as required by law.</p>
 
-    <h2>7. International Data Transfers &amp; Your Rights</h2>
-    <p>Your information may be processed and stored in Canada, the United States, or other jurisdictions where our subprocessors operate, with appropriate technical and contractual safeguards such as TLS/HTTPS encryption and Row Level Security.</p>
-    <p>Depending on your location, you may have rights under GDPR, CCPA/CPRA, PIPEDA, and South Korea's Personal Information Protection Act (PIPA) to access, correct, export, or delete your personal data. You can exercise these rights through in-app controls or by emailing <a class="email-link" href="mailto:lunelle.studio.labs@gmail.com">lunelle.studio.labs@gmail.com</a>.</p>
+    <h2>8. Children</h2>
+    <p>Booktimbre is not directed to children under 13, and we do not knowingly collect personal information from children under 13. If you believe a child has given us personal information, contact us and we'll delete it.</p>
 
-    <h2>8. Changes &amp; Contact</h2>
-    <p>We may update this Privacy Policy as Booktimbre grows or as laws change. When we do, we'll update the Effective Date above, and if a change meaningfully affects how your data is used, we'll let you know in the app or by other reasonable means before it takes effect. Questions or requests are always welcome; contact Lunelle Studio at <a class="email-link" href="mailto:lunelle.studio.labs@gmail.com">lunelle.studio.labs@gmail.com</a>.</p>
+    <h2>9. Where Your Information Is Processed</h2>
+    <p>We are based in Canada, and our providers process information in Canada, the United States, and the other locations listed in Section 3, so your information may be handled outside the country where you live. Privacy laws there may differ from yours. We choose established providers, rely on their data protection terms (including contractual safeguards for transfers from the UK), and use encryption and access controls to keep your information protected wherever it is processed.</p>
+
+    <h2>10. Your Privacy Rights</h2>
+    <p>Wherever you live, you can:</p>
+    <ul>
+      <li><strong>Access or export</strong> your library and notes in the app, or ask us for a copy of your personal information.</li>
+      <li><strong>Correct</strong> your information by editing it in the app, or by asking us.</li>
+      <li><strong>Delete</strong> your notes, books, or your whole account in the app at any time.</li>
+      <li><strong>Withdraw permissions</strong> (microphone, camera, photos, notifications) in your device settings.</li>
+    </ul>
+    <p>Depending on where you live, you may have additional rights:</p>
+    <ul>
+      <li><strong>United Kingdom:</strong> You can also object to or ask us to restrict certain processing, and receive your data in a portable format. You may complain to the Information Commissioner's Office (<a href="https://ico.org.uk">ico.org.uk</a>), though we'd appreciate the chance to help first.</li>
+      <li><strong>Canada:</strong> You may contact the Office of the Privacy Commissioner of Canada (<a href="https://www.priv.gc.ca">priv.gc.ca</a>) or the Office of the Information and Privacy Commissioner for British Columbia (<a href="https://www.oipc.bc.ca">oipc.bc.ca</a>).</li>
+      <li><strong>Australia:</strong> You may contact the Office of the Australian Information Commissioner (<a href="https://www.oaic.gov.au">oaic.gov.au</a>).</li>
+      <li><strong>New Zealand:</strong> You may contact the Office of the Privacy Commissioner (<a href="https://www.privacy.org.nz">privacy.org.nz</a>).</li>
+      <li><strong>Singapore:</strong> You may contact the Personal Data Protection Commission (<a href="https://www.pdpc.gov.sg">pdpc.gov.sg</a>).</li>
+      <li><strong>United States:</strong> If your state gives you privacy rights (for example, California), you can make the requests above, and we will not treat you differently for doing so.</li>
+    </ul>
+    <p>To make a request, email our Privacy Officer at <a class="email-link" href="mailto:lunelle.studio.labs@gmail.com">lunelle.studio.labs@gmail.com</a>. We may ask you to confirm the request comes from your account's email address, and we'll respond within 30 days. Requests are free.</p>
+
+    <h2>11. Changes &amp; Contact</h2>
+    <p>We may update this Privacy Policy as Booktimbre grows or as laws change. When we do, we'll update the Effective Date above, and if a change meaningfully affects how your data is used, we'll let you know in the app or by other reasonable means before it takes effect. Questions or requests are always welcome; contact our Privacy Officer at <a class="email-link" href="mailto:lunelle.studio.labs@gmail.com">lunelle.studio.labs@gmail.com</a>.</p>
   </main>
 
   <footer class="site-footer">
