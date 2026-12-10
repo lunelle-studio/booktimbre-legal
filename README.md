@@ -15,31 +15,21 @@ All links use relative `./` paths with zero JavaScript, external CDNs, fonts, co
 
 ## Publishing to GitHub Pages
 
-1. Initialize and push this directory to a GitHub repository (for example, `booktimbre-legal`):
-   ```bash
-   cd /Users/lewiskim/workspace/booktimbre-legal
-   git init
-   git add .
-   git commit -m "Add Booktimbre legal and support pages"
-   git branch -M main
-   git remote add origin https://github.com/<your-github-username>/booktimbre-legal.git
-   git push -u origin main
-   ```
-2. In the GitHub repository, open **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select branch **`main`** and folder **`/ (root)`**, then save.
-4. Your pages will be served at:
-   - Hub: `https://<your-github-username>.github.io/booktimbre-legal/`
-   - Privacy Policy: `https://<your-github-username>.github.io/booktimbre-legal/privacy.html`
-   - Terms of Service: `https://<your-github-username>.github.io/booktimbre-legal/terms.html`
-   - Support: `https://<your-github-username>.github.io/booktimbre-legal/support.html`
-   - Account Deletion (Google Play / App Store): `https://<your-github-username>.github.io/booktimbre-legal/support.html#account-deletion`
+This repository (`lunelle-studio/booktimbre-legal`) is published with GitHub Pages from branch **`main`**, folder **`/ (root)`**. Merging a pull request into `main` updates the live site. When a policy changes, update the Effective Date on the changed page(s) and the "Last Updated" date in `index.html`.
+
+Live pages:
+- Hub: `https://lunelle-studio.github.io/booktimbre-legal/`
+- Privacy Policy: `https://lunelle-studio.github.io/booktimbre-legal/privacy.html`
+- Terms of Service: `https://lunelle-studio.github.io/booktimbre-legal/terms.html`
+- Support: `https://lunelle-studio.github.io/booktimbre-legal/support.html`
+- Account Deletion (Google Play / App Store): `https://lunelle-studio.github.io/booktimbre-legal/support.html#account-deletion`
 
 ## Configuring Booktimbre App Environment
 
 Set these public environment variables in your Booktimbre `.env` and EAS environment (`eas.json` / Expo dashboard):
 
 ```env
-EXPO_PUBLIC_PRIVACY_URL=https://<your-github-username>.github.io/booktimbre-legal/privacy.html
-EXPO_PUBLIC_TERMS_URL=https://<your-github-username>.github.io/booktimbre-legal/terms.html
-EXPO_PUBLIC_SUPPORT_URL=https://<your-github-username>.github.io/booktimbre-legal/support.html
+EXPO_PUBLIC_PRIVACY_URL=https://lunelle-studio.github.io/booktimbre-legal/privacy.html
+EXPO_PUBLIC_TERMS_URL=https://lunelle-studio.github.io/booktimbre-legal/terms.html
+EXPO_PUBLIC_SUPPORT_URL=https://lunelle-studio.github.io/booktimbre-legal/support.html
 ```
